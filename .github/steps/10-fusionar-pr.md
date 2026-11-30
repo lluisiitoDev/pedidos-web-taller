@@ -1,4 +1,4 @@
-## Paso 8: Fusiona tu pull request
+## Paso 10: Fusiona tu pull request
 
 El merge lo hace siempre una persona, después de leer el diff. Esa persona eres tú.
 

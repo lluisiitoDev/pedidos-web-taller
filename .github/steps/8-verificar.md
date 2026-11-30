@@ -1,4 +1,4 @@
-## Paso 6: Verifica antes de aceptar
+## Paso 8: Verifica antes de aceptar
 
 Antes de aceptar cualquier cambio de IA, haz tres cosas:
 
@@ -28,24 +28,24 @@ Los 3 tests base no detectan si falta una regla. Edita `pedidos-web/tests/Pedido
 
 ### :keyboard: Actividad B: tres hallazgos
 
-Lee el diff de tu rama contra `main` (`git diff main...mi-folio`) y anota **tres hallazgos** en `pedidos-web/docs/hallazgos.md`. Cada hallazgo lleva su **decisión**, con argumento:
+Lee el diff de tu rama contra `main` (`git diff main...mi-folio`) **aplicando las reglas de tu `REVIEW.md`** y anota **tres hallazgos** en `pedidos-web/docs/hallazgos.md`. Cada hallazgo cita la regla de `REVIEW.md` que aplica y lleva su **decisión**, con argumento:
 
 ```
-1. Hallazgo: ... Decisión: aceptar, porque ...
-2. Hallazgo: ... Decisión: discutir, porque ...
-3. Hallazgo: ... Decisión: descartar, porque ...
+1. Hallazgo: ... (REVIEW.md, regla X). Decisión: aceptar, porque ...
+2. Hallazgo: ... (REVIEW.md, regla Y). Decisión: discutir, porque ...
+3. Hallazgo: ... (REVIEW.md, regla Z). Decisión: descartar, porque ...
 ```
 
 Una decisión puede ser **aceptar**, **discutir** o **descartar**. Puede ser un hallazgo tuyo o de Claude Code.
 
 Haz commit y push a `mi-folio`.
 
-Reviso que haya al menos 12 casos, que estén los obligatorios, que `dotnet test` pase y que `hallazgos.md` tenga tres hallazgos con su decisión.
+Reviso que haya al menos 12 casos, que estén los obligatorios, que `dotnet test` pase y que `hallazgos.md` tenga tres hallazgos con su decisión y cite `REVIEW.md`.
 
 <details>
 <summary>¿Atascado? 🤷</summary><br/>
 
 - Si un caso falla, puede ser la implementación o el test. Vuelve a la spec antes de cambiar el test.
-- Cada hallazgo debe ir en una línea que empiece con `1.`, `2.`, `3.` o con `-`, e incluir la palabra aceptar, discutir o descartar.
+- Cada hallazgo debe ir en una línea que empiece con `1.`, `2.`, `3.` o con `-`, incluir la palabra aceptar, discutir o descartar, y el archivo debe nombrar `REVIEW.md`.
 
 </details>

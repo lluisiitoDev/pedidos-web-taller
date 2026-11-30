@@ -38,8 +38,14 @@ grep -qE 'null|""|"   "' "$T" || miss="$miss sucursal vacía o null;"
 grep -q 'Assert.Throws' "$T" || miss="$miss pruebas de excepciones (Assert.Throws);"
 if [ -z "$miss" ]; then ok "casos obligatorios presentes"; else bad "faltan casos:$miss"; fi
 
+# Skill y REVIEW.md
+SK=.claude/skills/documentar-modulo/SKILL.md
+if [ -s "$SK" ] && grep -qE '^name: *documentar-modulo' "$SK" && grep -qE '^description: *.{30,}' "$SK"; then ok "skill documentar-modulo con frontmatter"; else bad "falta la skill documentar-modulo con name y description"; fi
+if [ -s docs/modulos/folios.md ] && grep -q 'FormatearFolio' docs/modulos/folios.md; then ok "módulo de folios documentado con la skill"; else bad "falta docs/modulos/folios.md"; fi
+if [ -s REVIEW.md ] && [ "$(grep -cE '^[[:space:]]*([-*]|[0-9]+\.) ' REVIEW.md)" -ge 5 ]; then ok "REVIEW.md con al menos 5 reglas"; else bad "REVIEW.md necesita al menos 5 reglas de revisión"; fi
+
 # Hallazgos del diff
-if [ -f docs/hallazgos.md ] && [ "$(grep -ciE '^[[:space:]]*([-*]|[0-9]+\.).*(aceptar|discutir|descartar)' docs/hallazgos.md)" -ge 3 ]; then ok "3 hallazgos con decisión"; else bad "docs/hallazgos.md necesita 3 hallazgos con su decisión"; fi
+if [ -f docs/hallazgos.md ] && [ "$(grep -ciE '^[[:space:]]*([-*]|[0-9]+\.).*(aceptar|discutir|descartar)' docs/hallazgos.md)" -ge 3 ] && grep -q 'REVIEW' docs/hallazgos.md; then ok "3 hallazgos con decisión, según REVIEW.md"; else bad "docs/hallazgos.md necesita 3 hallazgos con su decisión y citar REVIEW.md"; fi
 
 echo
 if [ $FAIL -eq 0 ]; then echo "Taller completo 🎉"; else echo "Quedan entregables pendientes."; fi

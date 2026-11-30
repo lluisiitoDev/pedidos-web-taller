@@ -7,8 +7,8 @@ _Tu primera feature guiada por spec, con IA y sin perder el control._
 Este taller es la **Unidad 1** del curso *Desarrollando con IA* (Vela LATAM) y sigue la práctica guiada de la capacitación: entorno, spec, plan y tareas, y verificación. Trabajas con **un solo proyecto**, `pedidos-web`, en **una sola rama**.
 
 - **Para quién es:** desarrolladores que empiezan a usar IA en su trabajo.
-- **Qué aprenderás:** spec primero, plan mode, pasos chicos con tests y cómo verificar antes de aceptar.
-- **Qué construirás:** la función `FormatearFolio()` con su spec, plan, tareas, tests y tres hallazgos del diff.
+- **Qué aprenderás:** spec primero, plan mode, pasos chicos con tests, skills, reglas de revisión y cómo verificar antes de aceptar.
+- **Qué construirás:** la función `FormatearFolio()` con su spec, plan, tareas, tests, una skill, `REVIEW.md` y tres hallazgos del diff.
 - **Requisitos:** Git, el [SDK de .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) y Claude Code 2.1.277 o superior.
 - **Duración:** unas 2 horas.
 
@@ -19,9 +19,11 @@ En este taller vas a:
 3. Escribir `intent.md` y `spec.md`
 4. Planificar con `plan.md` y `tasks.md` en plan mode
 5. Implementar en pasos chicos con Claude Code
-6. Verificar: casos borde y tres hallazgos del diff
-7. Abrir un pull request
-8. Fusionarlo
+6. Crear y usar una skill reutilizable
+7. Escribir las reglas de revisión en `REVIEW.md`
+8. Verificar: casos borde y tres hallazgos del diff
+9. Abrir un pull request
+10. Fusionarlo
 
 ### Cómo empezar
 

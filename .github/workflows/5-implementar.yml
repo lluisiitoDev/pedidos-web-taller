@@ -22,6 +22,6 @@ jobs:
     with:
       numero: 5
       siguiente: 6
-      archivo-siguiente: .github/steps/6-verificar.md
+      archivo-siguiente: .github/steps/6-skill.md
       workflow-actual: 5-implementar.yml
-      workflow-siguiente: 6-verificar.yml
+      workflow-siguiente: 6-skill.yml
