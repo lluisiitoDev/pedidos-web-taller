@@ -1,43 +1,51 @@
 # Taller interactivo · Pedidos Web
 
-Taller de la **Unidad 1** del curso *Desarrollando con IA* (Vela LATAM). Trabajas con **un solo proyecto**, `pedidos-web`, y sigues el flujo de la capacitación: primero la spec, después el plan, después el código en pasos chicos.
+_Implementa una regla de negocio real con IA sin perder el control._
 
-> Todo el contenido es ficticio y tiene fines educativos.
+## Bienvenido
 
-**[Usar esta plantilla →](https://github.com/lluisiitoDev/pedidos-web-taller/generate)**
+Este taller es la **Unidad 1** del curso *Desarrollando con IA* (Vela LATAM). Trabajas con **un solo proyecto**, `pedidos-web`, en **una sola rama**, y sigues el flujo de la capacitación: primero la spec, después el plan y después el código en pasos chicos.
 
-## Empezar
+- **Para quién es:** desarrolladores que empiezan a usar IA en su trabajo.
+- **Qué aprenderás:** spec primero, plan mode, pasos chicos con tests y cómo verificar antes de aceptar.
+- **Qué construirás:** la función `FormatearFolio()`, su spec y sus tests de casos borde.
+- **Requisitos:** Git, el [SDK de .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) y Claude Code 2.1.277 o superior.
+- **Duración:** unas 2 horas.
 
-1. Pulsa **Use this template** y crea tu repositorio.
-2. Clónalo y abre `pedidos-web/PedidosWeb.sln` en Rider o en tu IDE.
-3. Lee el primer paso en [`.github/steps/1-fundamentos-y-permisos.md`](.github/steps/1-fundamentos-y-permisos.md).
+En este taller vas a:
 
-Necesitas Git, el [SDK de .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) y Claude Code 2.1.277 o superior.
+1. Entender los fundamentos y crear tu rama de trabajo
+2. Agregar las reglas spec-first a `AGENTS.md`
+3. Escribir `intent.md` y `spec.md`
+4. Implementar a mano (ronda A, sin IA)
+5. Planificar con `plan.md` y `tasks.md` en plan mode
+6. Implementar con Claude Code en pasos chicos (ronda B)
+7. Escribir los casos borde
+8. Completar tu mapa del SDLC
+9. Abrir un pull request
+10. Fusionarlo
 
-## Pasos
+### Cómo empezar
 
-| # | Paso | Qué haces | Unidad de la capacitación |
-|---|---|---|---|
-| 1 | [Fundamentos y permisos](.github/steps/1-fundamentos-y-permisos.md) | Confirmas el punto de partida y usas plan mode | U01 |
-| 2 | [AGENTS.md](.github/steps/2-agents-md.md) | Verificas que Claude Code lee las reglas del proyecto | U02 |
-| 3 | [Intent y spec](.github/steps/3-intent-y-spec.md) | Escribes `intent.md` y `spec.md` con criterios Dado/Cuando/Entonces | U02 |
-| 4 | [Ronda A, sin IA](.github/steps/4-ronda-a-sin-ia.md) | Implementas a mano y mides el tiempo | Línea base |
-| 5 | [Plan y tareas](.github/steps/5-plan-y-tareas.md) | Haces `plan.md` y `tasks.md` en plan mode | U02 |
-| 6 | [Ronda B, en pasos chicos](.github/steps/6-ronda-b-con-claude.md) | Ejecutas cada tarea con tests en verde y commit si pasa | U03 |
-| 7 | [Verificar antes de aceptar](.github/steps/7-tres-verbos-y-casos-borde.md) | Escribes los casos borde y aplicas leer, ejecutar y preguntar | U03 |
-| 8 | [Mapa del SDLC y commit](.github/steps/8-mapa-y-commit.md) | Completas el mapa y haces tu commit | U01 y cierre |
+Copia el ejercicio a tu cuenta, dale **unos 20 segundos** al bot para preparar la primera lección y **actualiza la página**.
 
-Material de referencia en [`taller/`](taller/): el caso de Valentina y TurnoVet (`caso-scrum-y-sdd.pdf`).
+[![](https://img.shields.io/badge/Copiar%20ejercicio-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/new?template_owner=lluisiitoDev&template_name=pedidos-web-taller&owner=%40me&name=pedidos-web-taller&description=Taller+Pedidos+Web+Unidad+1&visibility=public)
 
-## Verificación
+<details>
+<summary>¿Tienes problemas? 🤷</summary><br/>
 
-El workflow [`Verificar taller`](.github/workflows/verificar.yml) corre `dotnet test` y [`scripts/verificar.sh`](scripts/verificar.sh) en cada push. Revisa la pestaña **Actions** para ver qué entregables faltan.
+Al copiar el ejercicio te recomendamos:
 
-## Reglas
+- Como propietario, elige tu cuenta personal.
+- Crea un repositorio **público**, porque los privados consumen minutos de Actions.
 
-- Un solo proyecto. No crees clones por paso ni por rama.
-- Tú decides; la IA propone. Revisa cada cambio antes de aceptarlo.
-- Sin spec aprobada no hay código. Sin leer el diff no hay commit.
-- Nada de secretos en el repositorio.
-- El commit y el push los haces tú.
-- Si una regla no está escrita, pregunta. No la inventes.
+Si el ejercicio no está listo en 20 segundos, revisa la pestaña [Actions](../../actions):
+
+- Comprueba si hay un trabajo en ejecución. A veces solo tarda un poco más.
+- Si aparece un trabajo fallido, avisa al instructor.
+
+</details>
+
+---
+
+Todo el contenido es ficticio y tiene fines educativos.

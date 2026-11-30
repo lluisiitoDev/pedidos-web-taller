@@ -1,6 +1,6 @@
 # Módulo 01 · La regla del folio
 
-Esta página es la **referencia** del contrato de `FormatearFolio()`. El recorrido paso a paso está en [`.github/steps/`](../.github/steps/): los pasos 1 a 7 de la Unidad 1 usan este contenido.
+Esta página es la **referencia** del contrato de `FormatearFolio()`. El recorrido paso a paso está en [`.github/steps/`](../.github/steps/): los pasos 1 a 8 de la Unidad 1 usan este contenido.
 
 ## Por qué importa
 

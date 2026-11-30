@@ -4,7 +4,7 @@ Esta página es la **guía** del paso 8 del taller: cómo llenar `pedidos-web/do
 
 ## Qué entregas
 
-1. `pedidos-web/docs/mapa-sdlc.md`, creado desde [`pedidos-web/docs/plantilla-mapa-sdlc.md`](../pedidos-web/docs/plantilla-mapa-sdlc.md).
+1. `pedidos-web/docs/mapa-sdlc.md`, creado en el paso 4 desde [`pedidos-web/docs/plantilla-mapa-sdlc.md`](../pedidos-web/docs/plantilla-mapa-sdlc.md) y completado en el paso 8.
 2. La evidencia de las rondas A y B: tiempo, errores y correcciones, en las columnas **Sin IA** y **Con Claude Code**.
 
 Modelo de referencia: el caso de Valentina y TurnoVet en [`caso-scrum-y-sdd.pdf`](caso-scrum-y-sdd.pdf).

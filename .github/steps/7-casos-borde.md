@@ -1,4 +1,4 @@
-## Paso 7: Verificar antes de aceptar
+## Paso 7: Verificar antes de aceptar (casos borde)
 
 Antes de aceptar cualquier cambio de IA, haz tres cosas:
 
@@ -8,9 +8,9 @@ Antes de aceptar cualquier cambio de IA, haz tres cosas:
 
 > Todo lo generado es una hipótesis hasta que se prueba.
 
-### Actividad
+### :keyboard: Actividad
 
-Los 3 tests base no detectan si falta una regla. Edita [`pedidos-web/tests/PedidosWeb.Core.Tests/Folios/FolioFormatterTests.cs`](../../pedidos-web/tests/PedidosWeb.Core.Tests/Folios/FolioFormatterTests.cs) y agrega, como mínimo, estos casos:
+Los 3 tests base no detectan si falta una regla. Edita `pedidos-web/tests/PedidosWeb.Core.Tests/Folios/FolioFormatterTests.cs` y agrega, como mínimo, estos casos:
 
 | Caso | Regla |
 |---|---|
@@ -22,21 +22,17 @@ Los 3 tests base no detectan si falta una regla. Edita [`pedidos-web/tests/Pedid
 | `sucursal` = `null`, `""` o `"   "` | R3: vacías |
 | `numero` = `0` con `sucursal` = `"S"` | R5: qué excepción sale primero |
 
-### Reglas para escribirlos
+Reglas para escribirlos:
 
 - Usa `[InlineData]` para valores simples.
-- Para excepciones, usa `Assert.Throws<ArgumentOutOfRangeException>(...)` o `Assert.Throws<ArgumentException>(...)`.
+- Para las excepciones, usa `Assert.Throws<ArgumentOutOfRangeException>(...)` o `Assert.Throws<ArgumentException>(...)`.
 - Un test por regla: si uno falla, debe quedar claro cuál regla se rompió.
-- Cada test debe tener un `Assert`. Un test sin `Assert` cubre la línea, pero no prueba nada. La cobertura muestra líneas no ejecutadas, no si lo ejecutado está bien.
+- Cada test debe tener un `Assert`. Un test sin `Assert` cubre la línea, pero no prueba nada.
 - Debes tener **al menos 12 casos** entre `[Fact]` e `[InlineData]`.
 
-Ejecuta `dotnet test` al final. Todos deben pasar.
+Ejecuta `dotnet test`: todos deben pasar. Haz commit y push a `mi-folio`.
 
-### Antes de avanzar
-
-- [ ] Los casos de la tabla están escritos.
-- [ ] Hay al menos 12 casos.
-- [ ] `dotnet test` pasa completo.
+Reviso que haya al menos 12 casos, que estén los obligatorios y que `dotnet test` pase.
 
 <details>
 <summary>¿Atascado? 🤷</summary><br/>
