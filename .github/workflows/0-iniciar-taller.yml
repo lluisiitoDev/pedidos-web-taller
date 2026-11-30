@@ -24,7 +24,7 @@ jobs:
     uses: skills/exercise-toolkit/.github/workflows/start-exercise.yml@v0.8.1
     with:
       exercise-title: "Taller Pedidos Web - Unidad 1"
-      intro-message: "Vas a implementar una regla de negocio real, el folio, trabajando sobre un solo proyecto y siguiendo el flujo de la capacitacion: primero la spec, despues el plan y despues el codigo en pasos chicos. Yo reviso tu trabajo en cada paso."
+      intro-message: "Vas a implementar una regla de negocio real, el folio, trabajando sobre un solo proyecto y siguiendo el flujo de la capacitacion. Primero la spec, despues el plan y despues el codigo en pasos chicos. Yo reviso tu trabajo en cada paso."
 
   post_next_step_content:
     name: Publicar el primer paso
