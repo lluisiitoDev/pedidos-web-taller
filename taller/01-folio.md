@@ -1,112 +1,69 @@
 # Módulo 01 · La regla del folio
 
-## Por qué importa esta función
+Esta página es la **referencia** del contrato de `FormatearFolio()`. El recorrido paso a paso está en [`.github/steps/`](../.github/steps/): los pasos 1 a 7 de la Unidad 1 usan este contenido.
 
-Cada pedido tiene un **folio**: el código que aparece en la factura, en el correo al cliente y en las búsquedas del portal. El sistema legado lo arma con el código de la sucursal y el número correlativo. El portal nuevo tiene que generarlo **exactamente igual**. Si no coincide, el cliente no encuentra sus pedidos antiguos.
+## Por qué importa
 
-Esto es lo que hace el curso con cualquier funcionalidad: primero entender la regla de negocio, después escribir tests que la prueben, y recién después el código.
+Cada pedido tiene un **folio**: el código que aparece en la factura, en el correo al cliente y en las búsquedas del portal. El sistema legado lo arma con el código de la sucursal y el número correlativo. El portal nuevo debe generarlo **exactamente igual**; si no coincide, el cliente no encuentra sus pedidos antiguos.
 
-## Antes de empezar: lee el contrato
+## Contrato
 
-Abre `pedidos-web/src/PedidosWeb.Core/Folios/FolioFormatter.cs` y `pedidos-web/README.md`, sección «La función del taller». Ahí está el contrato:
-
+- **Archivo:** `pedidos-web/src/PedidosWeb.Core/Folios/FolioFormatter.cs`
 - **Firma:** `public static string FormatearFolio(int numero, string sucursal)`
-- **Formato de salida:** `PED-{SUCURSAL}-{NUMERO}`, por ejemplo `PED-STGO-000123`.
+- **Salida:** `PED-{SUCURSAL}-{NUMERO}`, por ejemplo `PED-STGO-000123`.
 
-Las reglas, resumidas:
+## Reglas
 
 | # | Regla | Si no se cumple |
 |---|---|---|
 | R1 | `numero` va de 1 a 999999, ambos incluidos | `ArgumentOutOfRangeException` |
 | R2 | `sucursal` pierde espacios al inicio y al final, y pasa a mayúsculas | (transformación, no error) |
-| R3 | Después de R2, `sucursal` tiene entre 2 y 4 letras de la A a la Z. Sin Ñ, tildes, números ni espacios internos. Si es `null` o vacía también falla | `ArgumentException` |
+| R3 | Después de R2, `sucursal` tiene entre 2 y 4 letras de la A a la Z. Sin Ñ, tildes, números ni espacios internos. Si es `null` o vacía, también falla | `ArgumentException` |
 | R4 | `numero` se completa con ceros a la izquierda hasta 6 dígitos | (formato) |
 | R5 | Si `numero` y `sucursal` son inválidos a la vez, se valida primero `numero` | define cuál excepción sale |
 
-**Pregunta de comprensión (respóndela antes de programar):** ¿por qué R3 no acepta la Ñ aunque sea una letra del español? (Pista: el legado guarda el código en un campo ASCII de 4 caracteres.)
+**Pregunta de comprensión (paso 3):** ¿por qué R3 no acepta la Ñ? Pista: el legado guarda el código en un campo ASCII de 4 caracteres.
 
-## Paso 1 · Entender con ejemplos
+## Ejemplos
 
-La tabla del README tiene 13 casos. Cada uno es un test potencial. Antes de escribir código, recorre la tabla y di en voz alta qué pasa en cada fila. Si no puedes explicar una fila, pregunta antes de seguir.
+| `numero` | `sucursal` | Resultado |
+|---|---|---|
+| `123` | `"STGO"` | `"PED-STGO-000123"` |
+| `1` | `"VAL"` | `"PED-VAL-000001"` |
+| `999999` | `"CO"` | `"PED-CO-999999"` |
+| `45` | `" stgo "` | `"PED-STGO-000045"` |
+| `0` | `"STGO"` | `ArgumentOutOfRangeException` |
+| `1000000` | `"STGO"` | `ArgumentOutOfRangeException` |
+| `-5` | `"VAL"` | `ArgumentOutOfRangeException` |
+| `7` | `""`, `"   "` o `null` | `ArgumentException` |
+| `7` | `"S"` | `ArgumentException` (1 letra) |
+| `7` | `"SANTI"` | `ArgumentException` (5 letras) |
+| `7` | `"ÑUÑO"` | `ArgumentException` (la Ñ no es A–Z) |
+| `7` | `"ST1"` | `ArgumentException` (tiene un número) |
+| `0` | `"S"` | `ArgumentOutOfRangeException` (R5) |
 
-## Paso 2 · Ronda A: sin IA (20 min)
+## Estado inicial
 
-1. Implementa `FormatearFolio()` a mano, sin Claude.
-2. Anota el tiempo y cada error que cometiste en `docs/mapa-sdlc.md`, sección «Evidencia del paso 2», columna «Sin IA».
-3. Corre `dotnet test`.
+`FolioFormatterTests.cs` trae **3 tests** con los casos base (las tres primeras filas de la tabla). Los demás casos no tienen test: los agregas en el paso 7.
 
-## Paso 3 · Vuelve al punto de partida
+## Casos obligatorios (paso 7)
 
-Descarta tu implementación para la ronda B:
-
-```bash
-git stash
-# o bien
-git checkout -- pedidos-web/src
-```
-
-Verifica que `dotnet test` vuelve a fallar con `NotImplementedException`.
-
-## Paso 4 · Ronda B: con Claude Code
-
-1. Abre la terminal dentro de `pedidos-web/` y arranca en plan mode:
-
-   ```bash
-   claude --permission-mode plan
-   ```
-
-2. Pregunta primero: *«¿Cuáles son las reglas de este proyecto?»*. Debe citar `AGENTS.md`. Si no lo hace, corrígelo.
-3. Pídele un plan para implementar `FormatearFolio()`. En plan mode no edita archivos.
-4. **Lee el plan.** Si ves algo que no está en el README (por ejemplo, un formato distinto o una regla inventada), dile que se detenga y pregunta.
-5. Aprueba el plan. Cambia a modo manual con `Shift+Tab` para que pida permiso antes de cada archivo.
-6. Corre `dotnet test` y anota en la misma tabla: tiempo, errores que tuviste que corregir y qué tuviste que pedir de nuevo.
-
-## Paso 5 · Escribe los tests que faltan
-
-Este es el paso que más se salta. Los 3 tests de `FolioFormatterTests.cs` cubren solo los casos base. **Tú agregas los casos borde.** Son obligatorios estos:
-
-| Caso | Por qué |
+| Caso | Regla |
 |---|---|
-| `numero` = `0` y `1000000` | Los límites de R1 |
-| `numero` = `-5` | Número negativo |
-| `sucursal` = `" stgo "` → `PED-STGO-...` | R2: espacios y mayúsculas |
-| `sucursal` = `"S"` y `"SANTI"` | R3: menos de 2 y más de 4 letras |
+| `numero` = `0` y `1000000` | R1: límites |
+| `numero` = `-5` | R1: negativo |
+| `sucursal` = `" stgo "` → `PED-STGO-...` | R2 |
+| `sucursal` = `"S"` y `"SANTI"` | R3: longitud |
 | `sucursal` = `"ÑUÑO"` y `"ST1"` | R3: Ñ y números |
 | `sucursal` = `null`, `""` o `"   "` | R3: vacías |
-| `numero` = `0` con `sucursal` = `"S"` | R5: qué excepción sale primero |
+| `numero` = `0` con `sucursal` = `"S"` | R5 |
 
-Consejos:
-
-- Usa `[InlineData]` para los casos con valores simples.
-- Para las excepciones, usa `Assert.Throws<ArgumentOutOfRangeException>(() => ...)` o `Assert.Throws<ArgumentException>(...)`.
-- Un test por regla. Si un test falla, debe quedar claro cuál regla se rompió.
-- Un test sin `Assert` también «cubre» la línea. Cada test tiene que afirmar algo.
-
-## Paso 6 · Evidencia y commit
-
-1. Completa `pedidos-web/docs/mapa-sdlc.md` (módulo 02).
-2. Revisa el diff completo: `git diff`. Pregúntate: ¿cumple cada regla de R1 a R5? ¿hay cambios que no pediste?
-3. Haz tú el commit y el push:
-
-   ```bash
-   git add pedidos-web
-   git commit -m "feat: FormatearFolio con reglas R1 a R5 y tests de casos borde (U1)"
-   git push
-   ```
-
-## Cómo sé que terminé
-
-- [ ] `FormatearFolio` ya no lanza `NotImplementedException`.
-- [ ] `dotnet test` pasa completo en tu máquina.
-- [ ] Tienes al menos 12 casos de prueba entre `[Fact]` e `[InlineData]`.
-- [ ] Los casos obligatorios del paso 5 están escritos.
-- [ ] Llenaste las tres evidencias de `docs/mapa-sdlc.md`.
-- [ ] Leíste el diff antes de hacer el commit.
+Requisitos: al menos 12 casos entre `[Fact]` e `[InlineData]`, un test por regla y un `Assert` en cada test.
 
 ## Errores comunes
 
 - **Olvidar el `Trim()` antes de validar.** Si validas antes de quitar espacios, `" stgo "` falla.
-- **Validar después de convertir a mayúsculas el `null`.** Antes de `ToUpper()` tienes que comprobar que no es `null`.
-- **Usar `ToString("D6")` sin probar el límite.** `1000000` tiene 7 dígitos: R1 debe rechazarlo antes de formatear.
-- **Aceptar la Ñ con una regex que ignora la configuración regional.** Usa rangos explícitos `A` a `Z`.
-- **Usar `double` o `float` en algún lugar.** Esta regla no aplica aquí, pero sí en el módulo de totales. Mantén el hábito.
+- **Validar `null` después de `ToUpper()`.** Revisa `null` antes.
+- **Usar `ToString("D6")` sin probar el límite.** `1000000` tiene 7 dígitos: R1 lo rechaza antes de formatear.
+- **Aceptar la Ñ con una regex que ignora la cultura.** Usa rangos explícitos `A` a `Z`.
+- **Usar `double` o `float`.** El dinero va en `decimal`, según `AGENTS.md`.
