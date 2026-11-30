@@ -31,6 +31,7 @@ _Bienvenido al taller. Trabajas con **un solo proyecto**, `pedidos-web`, en **un
 
    ```bash
    git switch -c mi-folio
+   git commit --allow-empty -m "chore: iniciar rama de trabajo"
    git push -u origin mi-folio
    ```
 
