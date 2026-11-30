@@ -22,6 +22,6 @@ jobs:
     with:
       numero: 3
       siguiente: 4
-      archivo-siguiente: .github/steps/4-ronda-a.md
+      archivo-siguiente: .github/steps/4-plan-y-tareas.md
       workflow-actual: 3-intent-y-spec.yml
-      workflow-siguiente: 4-ronda-a.yml
+      workflow-siguiente: 4-plan-y-tareas.yml

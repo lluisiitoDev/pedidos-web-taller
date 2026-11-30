@@ -1,18 +1,17 @@
 ## Repaso
 
-_Terminaste el taller de la Unidad 1. Usaste IA sin perder el control._
+_Terminaste tu primera feature guiada por spec. Usaste IA sin perder el control._
 
-### Lo que lograste
+### Lo que entregaste
 
-- Trabajaste sobre **un solo proyecto y una sola rama**, y cada paso construyó sobre el anterior.
-- Escribiste la spec antes del código: `intent.md`, `spec.md`, `plan.md` y `tasks.md`.
-- Implementaste `FormatearFolio()` dos veces, sin IA y con Claude Code, y dejaste evidencia de la diferencia.
-- Verificaste antes de aceptar: leíste el diff, ejecutaste los tests y preguntaste «¿por qué elegiste esto?».
-- Escribiste los casos borde que los tests base no cubrían.
-- Documentaste tu mapa de uso de IA en el SDLC.
-- Abriste y fusionaste un pull request pequeño con descripción clara.
+- `AGENTS.md` con el flujo spec-first y un `settings.json` que bloquea `git push`.
+- `intent.md` y `spec.md` con criterios Dado / Cuando / Entonces.
+- `plan.md` y `tasks.md`, hechos en plan mode.
+- `FormatearFolio()` implementada en pasos chicos, con tests en verde.
+- Los casos borde y tres hallazgos del diff, cada uno con su decisión.
+- Un pull request pequeño, fusionado por ti.
 
-### Tres preguntas para pensar
+### Tres preguntas para el grupo
 
 1. ¿Por qué una instrucción en el prompt no basta para proteger datos?
 2. ¿Qué diferencia hay entre refactorizar y corregir un bug?
@@ -22,8 +21,9 @@ _Terminaste el taller de la Unidad 1. Usaste IA sin perder el control._
 
 - **Spec primero, tú firmas.** Sin spec no hay código; sin diff leído no hay commit.
 - **Red de seguridad primero.** Tests antes de cambiar.
-- **La IA propone, tú decides.**
-- **Las reglas se ejecutan.** `AGENTS.md`, permisos y revisión.
+- **La IA propone, tú decides.** Plan mode, hallazgos aceptados o descartados.
+- **Las reglas se ejecutan.** `AGENTS.md`, permisos, hooks y revisión.
+- **Marco 4D.** Delegación, Descripción, Discernimiento y Diligencia.
 
 ### ¿Qué sigue?
 

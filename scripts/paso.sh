@@ -10,8 +10,9 @@ P=pedidos-web
 F=$P/src/PedidosWeb.Core/Folios/FolioFormatter.cs
 T=$P/tests/PedidosWeb.Core.Tests/Folios/FolioFormatterTests.cs
 A=$P/AGENTS.md
-M=$P/docs/mapa-sdlc.md
+CFG=$P/.claude/settings.json
 S=$P/docs/specs/folio
+H=$P/docs/hallazgos.md
 
 ROWS=""
 ALL=true
@@ -36,6 +37,16 @@ cuenta_ge()           { [ "$(grep -ciE "$2" "$1" 2>/dev/null)" -ge "$3" ]; }    
 sin_claude_md()       { ! git ls-files | grep -qiE '(^|/)CLAUDE\.md$'; }
 sin_env()             { ! git ls-files | grep -qiE '(^|/)\.env($|\.)'; }
 
+# permisos: .claude/settings.json válido y con un deny que bloquee git push
+permisos_deny() {
+  [ -s "$CFG" ] || return 1
+  if command -v jq >/dev/null 2>&1; then
+    jq -e '.permissions.deny | map(select(test("git push"))) | length > 0' "$CFG" >/dev/null
+  else
+    grep -q '"deny"' "$CFG" && grep -q 'git push' "$CFG"
+  fi
+}
+
 # spec
 criterios_dce()  { local r; for r in Dado Cuando Entonces; do cuenta_ge "$S/spec.md" "^[[:space:]>*_-]*$r" 5 || return 1; done; }
 reglas_citadas() { local r; for r in R1 R2 R3 R4 R5; do grep -q "$r" "$S/spec.md" || return 1; done; }
@@ -46,15 +57,6 @@ tareas_pendientes_ge3() { cuenta_ge "$S/tasks.md" '^[[:space:]]*[-*] \[ \]' 3; }
 tareas_hechas_ge3()     { cuenta_ge "$S/tasks.md" '^[[:space:]]*[-*] \[[xX]\]' 3; }
 sin_tareas_pendientes() { [ -f "$S/tasks.md" ] && [ "$(grep -cE '^[[:space:]]*[-*] \[ \]' "$S/tasks.md")" -eq 0 ]; }
 
-# mapa del SDLC: celda(fila, columna)  columna 3 = Sin IA, 4 = Con Claude Code
-celda()       { grep -E "^\| *$1" "$M" 2>/dev/null | head -n1 | awk -F'|' -v c="$2" '{x=$c; gsub(/[ \t\r]/,"",x); print x}'; }
-tiempo_ok()   { local x; x="$(celda 'Tiempo' "$1")"; [[ "$x" =~ ^[0-9]+([.,][0-9]+)?$ ]]; }
-celda_llena() { [ -n "$(celda "$1" "$2")" ]; }
-evidencia_col() { tiempo_ok "$1" && celda_llena 'Errores' "$1" && celda_llena 'Qu' "$1"; }
-filas_mapa()  { grep -E '^\| [^|]+\|' "$M" | grep -vE '^\| *(Etapa|---)' | awk -F'|' 'NF>=7 { ok=1; for(i=3;i<=7;i++){ gsub(/ /,"",$i); if($i==""){ok=0} } if(ok) n++ } END{print n+0}'; }
-mapa_6_etapas() { [ -f "$M" ] && [ "$(filas_mapa)" -ge 6 ]; }
-mapa_autor_fecha() { grep -qE '\*\*Autor:\*\* *[^ ]' "$M" && grep -qE '\*\*Fecha:\*\* *[^ ]' "$M"; }
-
 # casos de prueba
 casos_ge12() { cuenta_ge "$T" '^[[:space:]]*\[(InlineData|Fact|Theory)' 12; }
 casos_obligatorios() {
@@ -62,6 +64,9 @@ casos_obligatorios() {
   for p in '1000000' '-5' 'SANTI' 'ÑUÑO' 'ST1' 'Assert.Throws'; do grep -q -- "$p" "$T" || return 1; done
   grep -qE 'null|""|"   "' "$T"
 }
+
+# tres hallazgos del diff: cada uno con su decisión (aceptar, discutir o descartar)
+hallazgos_ge3() { cuenta_ge "$H" '^[[:space:]]*([-*]|[0-9]+\.).*(aceptar|discutir|descartar)' 3; }
 
 # pull request (variables de entorno PR_TITLE y PR_BODY)
 titulo_ok() { [ "$(printf '%s' "${PR_TITLE:-}" | wc -m)" -ge 10 ]; }
@@ -77,6 +82,7 @@ case "$N" in
     chk "AGENTS.md conserva los comandos dotnet build y dotnet test" contiene "$A" 'dotnet test'
     chk "No existe CLAUDE.md (Claude Code seguiría leyendo AGENTS.md)" sin_claude_md
     chk "No hay archivos .env versionados" sin_env
+    chk "pedidos-web/.claude/settings.json bloquea git push con deny" permisos_deny
     ;;
   3)
     chk "Existe docs/specs/folio/intent.md" existe "$S/intent.md"
@@ -86,37 +92,24 @@ case "$N" in
     chk "Intent o spec explican el límite ASCII del legado (pregunta de la Ñ)" ascii_citado
     ;;
   4)
-    chk "FormatearFolio ya no lanza NotImplementedException" sin_not_implemented
-    chk "dotnet test pasa" tests_pasan
-    chk "Existe docs/mapa-sdlc.md" existe "$M"
-    chk "La evidencia Sin IA está completa (tiempo, errores y correcciones)" evidencia_col 3
-    ;;
-  5)
-    chk "Volviste al punto de partida (FormatearFolio lanza NotImplementedException otra vez)" con_not_implemented
     chk "Existe docs/specs/folio/plan.md" existe "$S/plan.md"
     chk "Existe docs/specs/folio/tasks.md" existe "$S/tasks.md"
     chk "tasks.md tiene al menos 3 tareas pendientes (- [ ])" tareas_pendientes_ge3
-    chk "La evidencia Sin IA de la ronda A sigue en el mapa" evidencia_col 3
+    chk "Todavía no hay código: FormatearFolio sigue lanzando NotImplementedException" con_not_implemented
     ;;
-  6)
+  5)
     chk "FormatearFolio ya no lanza NotImplementedException" sin_not_implemented
     chk "dotnet test pasa" tests_pasan
     chk "tasks.md tiene al menos 3 tareas hechas (- [x])" tareas_hechas_ge3
     chk "tasks.md no tiene tareas pendientes" sin_tareas_pendientes
-    chk "La evidencia Con Claude Code está completa (tiempo, errores y correcciones)" evidencia_col 4
     ;;
-  7)
+  6)
     chk "Hay al menos 12 casos de prueba" casos_ge12
     chk "Están los casos obligatorios (límites, negativo, Ñ, número, vacíos y Assert.Throws)" casos_obligatorios
     chk "dotnet test pasa" tests_pasan
+    chk "docs/hallazgos.md tiene 3 hallazgos, cada uno con su decisión (aceptar, discutir o descartar)" hallazgos_ge3
     ;;
-  8)
-    chk "docs/mapa-sdlc.md tiene las 6 etapas completas" mapa_6_etapas
-    chk "El mapa tiene autor y fecha" mapa_autor_fecha
-    chk "La evidencia Sin IA está completa" evidencia_col 3
-    chk "La evidencia Con Claude Code está completa" evidencia_col 4
-    ;;
-  9)
+  7)
     chk "El título del pull request tiene al menos 10 caracteres" titulo_ok
     chk "La descripción incluye Qué cambia, Por qué y Cómo probarlo" cuerpo_ok
     chk "dotnet test pasa" tests_pasan

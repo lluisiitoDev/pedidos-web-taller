@@ -15,7 +15,7 @@ permissions:
   issues: write # Crea el issue y comenta
 
 env:
-  STEP_1_FILE: ".github/steps/1-fundamentos.md"
+  STEP_1_FILE: ".github/steps/1-entorno.md"
 
 jobs:
   start_exercise:
@@ -56,6 +56,6 @@ jobs:
           file: .github/plantillas/vigilando.md
 
       - name: Activar el workflow del paso 1
-        run: gh workflow enable 1-fundamentos.yml
+        run: gh workflow enable 1-entorno.yml
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

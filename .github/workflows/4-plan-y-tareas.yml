@@ -1,8 +1,8 @@
-name: Paso 6 # Ronda B, con Claude Code
+name: Paso 4 # Plan y tareas
 
-# Comprueba el paso 6 del taller.
+# Comprueba el paso 4 del taller.
 # - Se dispara cuando haces push a la rama mi-folio.
-# - Ejecuta scripts/paso.sh 6 y publica los resultados en el issue del taller.
+# - Ejecuta scripts/paso.sh 4 y publica los resultados en el issue del taller.
 # - Si todo pasa, publica el paso siguiente y se desactiva (el estado del workflow queda en verde).
 
 on:
@@ -20,8 +20,8 @@ jobs:
     if: ${{ !github.event.repository.is_template }}
     uses: ./.github/workflows/paso.yml
     with:
-      numero: 6
-      siguiente: 7
-      archivo-siguiente: .github/steps/7-casos-borde.md
-      workflow-actual: 6-ronda-b.yml
-      workflow-siguiente: 7-casos-borde.yml
+      numero: 4
+      siguiente: 5
+      archivo-siguiente: .github/steps/5-implementar.md
+      workflow-actual: 4-plan-y-tareas.yml
+      workflow-siguiente: 5-implementar.yml

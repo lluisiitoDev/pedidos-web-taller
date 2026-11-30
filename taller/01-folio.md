@@ -1,6 +1,6 @@
 # Módulo 01 · La regla del folio
 
-Esta página es la **referencia** del contrato de `FormatearFolio()`. El recorrido paso a paso está en [`.github/steps/`](../.github/steps/): los pasos 1 a 8 de la Unidad 1 usan este contenido.
+Esta página es la **referencia** del contrato de `FormatearFolio()`. El recorrido paso a paso está en [`.github/steps/`](../.github/steps/): los pasos 3 a 6 de la Unidad 1 usan este contenido.
 
 ## Por qué importa
 
@@ -44,9 +44,9 @@ Cada pedido tiene un **folio**: el código que aparece en la factura, en el corr
 
 ## Estado inicial
 
-`FolioFormatterTests.cs` trae **3 tests** con los casos base (las tres primeras filas de la tabla). Los demás casos no tienen test: los agregas en el paso 7.
+`FolioFormatterTests.cs` trae **3 tests** con los casos base (las tres primeras filas de la tabla). Los demás casos no tienen test: los agregas en el paso 6.
 
-## Casos obligatorios (paso 7)
+## Casos obligatorios (paso 6)
 
 | Caso | Regla |
 |---|---|

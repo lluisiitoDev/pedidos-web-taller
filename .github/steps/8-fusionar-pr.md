@@ -1,10 +1,10 @@
-## Paso 10: Fusiona tu pull request
+## Paso 8: Fusiona tu pull request
 
 El merge lo hace siempre una persona, después de leer el diff. Esa persona eres tú.
 
 ### :keyboard: Actividad
 
-1. Abre tu pull request y revisa la pestaña **Files changed** por última vez. Las reglas del equipo dicen: sin leer el diff no hay merge.
+1. Abre tu pull request y revisa la pestaña **Files changed** por última vez. Sin leer el diff no hay merge.
 2. Cuando estés conforme, haz clic en **Merge pull request** y luego en **Confirm merge**.
 3. Puedes borrar la rama `mi-folio` con **Delete branch**.
 

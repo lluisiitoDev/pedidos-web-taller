@@ -1,6 +1,6 @@
 # Mapa de uso de IA en el SDLC · Pedidos Web
 
-> Copia este archivo como `docs/mapa-sdlc.md` y complétalo (lo creas en el paso 4 y lo completas en el paso 8; guía en `taller/02-mapa-sdlc.md`).
+> Copia este archivo como `docs/mapa-sdlc.md` y complétalo (módulo opcional del taller; guía en `taller/02-mapa-sdlc.md`).
 > Para cada etapa: qué tarea concreta se delega a Claude, qué artefacto queda versionado,
 > quién decide y qué revisa, qué puede salir mal y en qué evento de Scrum ocurre.
 > Modelo: el caso de Valentina y TurnoVet (`caso-scrum-y-sdd.pdf`).

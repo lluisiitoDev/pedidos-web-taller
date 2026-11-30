@@ -1,6 +1,6 @@
-name: Paso 10 # Fusionar el pull request
+name: Paso 8 # Fusionar el pull request
 
-# Comprueba el paso 10 del taller.
+# Comprueba el paso 8 del taller.
 # - Se dispara cuando se cierra el pull request de mi-folio hacia main.
 # - Solo continúa si el pull request se fusionó (merge). Un cierre sin fusionar no cuenta.
 # - Publica el repaso, cierra el issue y se desactiva.
@@ -56,7 +56,7 @@ jobs:
           file: ${{ env.REVIEW_FILE }}
 
       - name: Desactivar este workflow
-        run: gh workflow disable "10-fusionar-pr.yml"
+        run: gh workflow disable "8-fusionar-pr.yml"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

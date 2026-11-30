@@ -1,6 +1,6 @@
-## Paso 9: Abre un pull request pequeño
+## Paso 7: Abre un pull request pequeño
 
-Tu trabajo está en la rama `mi-folio`. Ahora lo propones a `main` con un pull request. Un PR chico tiene un propósito, commits legibles y una descripción clara. La IA comenta; tú decides.
+Tu trabajo está en la rama `mi-folio`. Ahora lo propones a `main`. Un PR chico tiene un propósito, commits legibles y una descripción clara. La IA comenta; tú decides.
 
 ### :keyboard: Actividad
 
