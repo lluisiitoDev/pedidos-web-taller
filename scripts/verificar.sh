@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Verifica los entregables del Módulo 01 y 02. Se ejecuta desde la raíz del repo.
+# Verifica los entregables del taller (spec, implementación, tests y mapa del SDLC). Se ejecuta desde la raíz del repo.
 set -u
 cd pedidos-web || { echo "❌ No existe la carpeta pedidos-web"; exit 1; }
 FAIL=0
@@ -27,6 +27,12 @@ grep -q 'ST1' "$T" || miss="$miss sucursal con número ST1;"
 grep -qE 'null|""|"   "' "$T" || miss="$miss sucursal vacía o null;"
 grep -q 'Assert.Throws' "$T" || miss="$miss pruebas de excepciones (Assert.Throws);"
 if [ -z "$miss" ]; then ok "01 casos obligatorios presentes"; else bad "01 faltan casos:$miss"; fi
+
+# 02 · Spec-first: intent, spec, plan y tasks existen y la spec tiene criterios Dado/Cuando/Entonces
+for A in intent.md spec.md plan.md tasks.md; do
+  if [ -f "docs/specs/folio/$A" ]; then ok "02 docs/specs/folio/$A existe"; else bad "02 falta docs/specs/folio/$A"; fi
+done
+if [ -f docs/specs/folio/spec.md ] && [ "$(grep -cE 'Dado|Cuando|Entonces' docs/specs/folio/spec.md)" -ge 15 ]; then ok "02 spec con criterios Dado/Cuando/Entonces"; else bad "02 spec con menos de 15 líneas Dado/Cuando/Entonces (un criterio por regla R1 a R5 y ejemplos)"; fi
 
 # 02 · Mapa del SDLC
 if [ -f "$M" ]; then

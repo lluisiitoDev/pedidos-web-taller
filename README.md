@@ -1,6 +1,6 @@
 # Taller interactivo · Pedidos Web
 
-Taller de la **Unidad 1** del curso *Desarrollando con IA* (Vela LATAM). Implementas una regla de negocio real, el folio, a mano y con Claude Code, y dejas evidencia de qué cambió.
+Taller de la **Unidad 1** del curso *Desarrollando con IA* (Vela LATAM). Trabajas con **un solo proyecto**, `pedidos-web`, y sigues el flujo de la capacitación: primero la spec, después el plan, después el código en pasos chicos.
 
 > Todo el contenido es ficticio y tiene fines educativos.
 
@@ -10,30 +10,34 @@ Taller de la **Unidad 1** del curso *Desarrollando con IA* (Vela LATAM). Impleme
 
 1. Pulsa **Use this template** y crea tu repositorio.
 2. Clónalo y abre `pedidos-web/PedidosWeb.sln` en Rider o en tu IDE.
-3. Lee el primer paso en [`.github/steps/1-leer-el-contrato.md`](.github/steps/1-leer-el-contrato.md).
+3. Lee el primer paso en [`.github/steps/1-fundamentos-y-permisos.md`](.github/steps/1-fundamentos-y-permisos.md).
 
 Necesitas Git, el [SDK de .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) y Claude Code 2.1.277 o superior.
 
 ## Pasos
 
-| # | Paso | Qué haces |
-|---|---|---|
-| 1 | [Leer el contrato](.github/steps/1-leer-el-contrato.md) | Entiendes la regla R1 a R5 y respondes la pregunta de comprensión |
-| 2 | [Tests en rojo](.github/steps/2-tests-en-rojo.md) | Confirmas que los 3 tests fallan con `NotImplementedException` |
-| 3 | [Ronda A, sin IA](.github/steps/3-ronda-a-sin-ia.md) | Implementas `FormatearFolio()` a mano y mides el tiempo |
-| 4 | [Ronda B, con Claude Code](.github/steps/4-ronda-b-con-claude.md) | Repites la implementación con plan mode y comparas |
-| 5 | [Casos borde](.github/steps/5-casos-borde.md) | Escribes los tests que faltan |
-| 6 | [Mapa del SDLC y commit](.github/steps/6-mapa-y-commit.md) | Completas el mapa de IA en el ciclo de vida y haces tu commit |
+| # | Paso | Qué haces | Unidad de la capacitación |
+|---|---|---|---|
+| 1 | [Fundamentos y permisos](.github/steps/1-fundamentos-y-permisos.md) | Confirmas el punto de partida y usas plan mode | U01 |
+| 2 | [AGENTS.md](.github/steps/2-agents-md.md) | Verificas que Claude Code lee las reglas del proyecto | U02 |
+| 3 | [Intent y spec](.github/steps/3-intent-y-spec.md) | Escribes `intent.md` y `spec.md` con criterios Dado/Cuando/Entonces | U02 |
+| 4 | [Ronda A, sin IA](.github/steps/4-ronda-a-sin-ia.md) | Implementas a mano y mides el tiempo | Línea base |
+| 5 | [Plan y tareas](.github/steps/5-plan-y-tareas.md) | Haces `plan.md` y `tasks.md` en plan mode | U02 |
+| 6 | [Ronda B, en pasos chicos](.github/steps/6-ronda-b-con-claude.md) | Ejecutas cada tarea con tests en verde y commit si pasa | U03 |
+| 7 | [Verificar antes de aceptar](.github/steps/7-tres-verbos-y-casos-borde.md) | Escribes los casos borde y aplicas leer, ejecutar y preguntar | U03 |
+| 8 | [Mapa del SDLC y commit](.github/steps/8-mapa-y-commit.md) | Completas el mapa y haces tu commit | U01 y cierre |
 
-El material de referencia está en [`taller/`](taller/) (módulos 01 y 02 y el caso de Valentina y TurnoVet).
+Material de referencia en [`taller/`](taller/): el caso de Valentina y TurnoVet (`caso-scrum-y-sdd.pdf`).
 
 ## Verificación
 
-El workflow [`Verificar taller`](.github/workflows/verificar.yml) corre `dotnet test` y el script [`scripts/verificar.sh`](scripts/verificar.sh) en cada push. Revisa la pestaña **Actions** para ver qué entregables faltan.
+El workflow [`Verificar taller`](.github/workflows/verificar.yml) corre `dotnet test` y [`scripts/verificar.sh`](scripts/verificar.sh) en cada push. Revisa la pestaña **Actions** para ver qué entregables faltan.
 
 ## Reglas
 
+- Un solo proyecto. No crees clones por paso ni por rama.
 - Tú decides; la IA propone. Revisa cada cambio antes de aceptarlo.
+- Sin spec aprobada no hay código. Sin leer el diff no hay commit.
 - Nada de secretos en el repositorio.
-- El commit y el push los haces tú, después de leer el diff.
+- El commit y el push los haces tú.
 - Si una regla no está escrita, pregunta. No la inventes.
